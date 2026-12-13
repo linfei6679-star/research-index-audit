@@ -1,0 +1,17 @@
+[
+  {
+    "id": "demo-a",
+    "title": "公园客流：盛夏",
+    "source": "https://example.org/report#page=2"
+  },
+  {
+    "id": "demo-b",
+    "title": "公园客流：初秋",
+    "source": "https://example.org/report#page=3"
+  },
+  {
+    "id": "demo-c",
+    "title": "暑期统计口径",
+    "source": "https://example.org/report#page=2"
+  }
+]
