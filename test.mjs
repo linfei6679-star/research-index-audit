@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import {audit} from './audit.mjs';
+const lines = [{id:'a',title:'ＡＢＣ 盛夏',source:'https://example.org/r#page=2'},{id:'b',title:'盛夏',source:'https://example.org/r#page=3'}];
+assert.equal(audit(lines,'abc 盛夏').matches.length,1);
+assert.equal(audit(lines).sharedSources.length,0);
+assert.deepEqual(audit(lines).matches,audit(lines.slice().reverse()).matches);
+assert.equal(audit([...lines,{...lines[0],id:'c'}]).sharedSources.length,1);
+assert.equal(audit([...lines,{...lines[0],source:'https://example.org/other'}]).repeatedIds.length,1);
+assert.throws(()=>audit([{id:'z',title:'保留',source:'file:///tmp/private'}]));
+assert.throws(()=>audit([{id:'z',title:'保留',source:'https://user:pass@example.org/'}]));
+const output=execFileSync(process.execPath,['audit.mjs','example.json','公园'],{encoding:'utf8'});
+assert.equal(JSON.parse(output).matches.length,2);
+assert.equal(JSON.parse(output).sharedSources.length,1);
+assert.equal(spawnSync(process.execPath,['audit.mjs','missing.json']).status,1);
+console.log('10 checks passed');
